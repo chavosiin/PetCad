@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetCad - Detalhes do Tutor</title>
+
+  <link rel="stylesheet" href="./tutor.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">🐾 <span>PetCad</span></div>
+
+    <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+  <nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html" class="active">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="content">
+
+        <div class="title-area">
+          <h1>← Detalhes do tutor</h1>
+          <p id="subtitulo">Informações cadastradas do responsável</p>
+        </div>
+
+        <div class="form-container">
+
+          <form>
+
+            <h3>DADOS PESSOAIS</h3>
+
+            <div class="form-row">
+
+              <div class="form-group large">
+                <label>
+                  Nome completo
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="nomeTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group small">
+                <label>
+                  CPF
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="cpfTutor"
+                  readonly
+                >
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>
+                  Telefone
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="telefoneTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group">
+                <label>
+                  E-mail
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="email"
+                  id="emailTutor"
+                  readonly
+                >
+              </div>
+
+            </div>
+
+            <hr>
+
+            <h3>ENDEREÇO</h3>
+
+            <div class="form-row">
+
+              <div class="form-group large">
+                <label>
+                  Logradouro
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="logradouroTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group small">
+                <label>
+                  Número
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="numeroTutor"
+                  readonly
+                >
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>
+                  Complemento
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="text"
+                  id="complementoTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group">
+                <label>
+                  Bairro
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="bairroTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group">
+                <label>
+                  Cidade
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="cidadeTutor"
+                  readonly
+                >
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>
+                  Estado
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="estadoTutor"
+                  readonly
+                >
+              </div>
+
+              <div class="form-group">
+                <label>
+                  CEP
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="text"
+                  id="cepTutor"
+                  readonly
+                >
+              </div>
+
+            </div>
+
+            <div class="buttons">
+
+              <a href="./tutores.html" class="cancel">
+                Voltar
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const tutores = {
+        may: {
+          nome: "May Vitória",
+          cpf: "000.000.000-01",
+          telefone: "(81) 99999-0001",
+          email: "mayvitoria@email.com",
+          logradouro: "Rua SBL",
+          numero: "123",
+          complemento: "Casa",
+          bairro: "Centro",
+          cidade: "Olinda",
+          estado: "PE",
+          cep: "53000-000"
+        },
+
+        selena: {
+          nome: "Selena",
+          cpf: "000.000.000-02",
+          telefone: "(81) 99999-0002",
+          email: "selena@email.com",
+          logradouro: "Av. Boa Viagem",
+          numero: "456",
+          complemento: "Apto 202",
+          bairro: "Boa Viagem",
+          cidade: "Recife",
+          estado: "PE",
+          cep: "51000-000"
+        },
+
+        carlos: {
+          nome: "Carlos Souza",
+          cpf: "000.000.000-03",
+          telefone: "(81) 99999-0003",
+          email: "carlos@email.com",
+          logradouro: "Rua do Sol",
+          numero: "789",
+          complemento: "Casa",
+          bairro: "Bairro Novo",
+          cidade: "Olinda",
+          estado: "PE",
+          cep: "53100-000"
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const tutorId = params.get("tutor");
+
+      const tutor = tutores[tutorId];
+
+      if (!tutor) {
+        alert("Tutor não encontrado.");
+        window.location.href = "./tutores.html";
+        return;
+      }
+
+      document.getElementById("subtitulo").innerText =
+        "Informações cadastradas de " + tutor.nome;
+
+      document.getElementById("nomeTutor").value = tutor.nome;
+      document.getElementById("cpfTutor").value = tutor.cpf;
+      document.getElementById("telefoneTutor").value = tutor.telefone;
+      document.getElementById("emailTutor").value = tutor.email;
+      document.getElementById("logradouroTutor").value = tutor.logradouro;
+      document.getElementById("numeroTutor").value = tutor.numero;
+      document.getElementById("complementoTutor").value = tutor.complemento;
+      document.getElementById("bairroTutor").value = tutor.bairro;
+      document.getElementById("cidadeTutor").value = tutor.cidade;
+      document.getElementById("estadoTutor").value = tutor.estado;
+      document.getElementById("cepTutor").value = tutor.cep;
+    });
+  </script>
+
+</body>
+</html>

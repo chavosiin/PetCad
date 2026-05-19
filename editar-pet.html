@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetCad - Editar Pet</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">🐾 <span>PetCad</span></div>
+
+    <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+  <nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html" class="active">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="content">
+
+        <div class="title-area">
+          <h1>← Editar pet</h1>
+          <p id="subtitulo">Atualize os dados do pet</p>
+        </div>
+
+        <div class="form-container">
+
+          <form id="formEditarPet">
+
+            <h3>DADOS DO PET</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nome do pet <span>*</span></label>
+                <input type="text" id="nomePet">
+              </div>
+
+              <div class="form-group">
+                <label>Espécie <span>*</span></label>
+                <input type="text" id="especiePet">
+              </div>
+
+              <div class="form-group">
+                <label>Raça <small>(opcional)</small></label>
+                <input type="text" id="racaPet">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Idade <small>(opcional)</small></label>
+                <input type="text" id="idadePet">
+              </div>
+
+              <div class="form-group">
+                <label>Sexo <span>*</span></label>
+                <input type="text" id="sexoPet">
+              </div>
+
+              <div class="form-group">
+                <label>Observações <small>(opcional)</small></label>
+                <input type="text" id="observacoesPet">
+              </div>
+            </div>
+
+            <hr>
+
+            <h3>VÍNCULO COM TUTOR</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Selecionar tutor <span>* obrigatório</span></label>
+
+                <select id="selecionarTutor" required>
+                  <option value="">Selecione um tutor cadastrado...</option>
+                  <option value="May Vitória">May Vitória</option>
+                  <option value="Selena">Selena</option>
+                  <option value="Carlos Souza">Carlos Souza</option>
+                </select>
+
+                <p class="helper-text">
+                  O tutor precisa estar cadastrado antes.
+                  <a href="./novo-tutor.html">Cadastrar tutor →</a>
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label>Tutor selecionado</label>
+
+                <div class="selected-tutor" id="tutorSelecionado">
+                  👤 Nenhum tutor selecionado
+                </div>
+              </div>
+            </div>
+
+            <div class="buttons">
+              <a href="./index.html" class="cancel">Cancelar</a>
+
+              <button type="submit" class="save">
+                Salvar alterações
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const pets = {
+        theo: {
+          nome: "Theo",
+          especie: "Cão",
+          raca: "SRD",
+          idade: "3",
+          sexo: "Macho",
+          tutor: "May Vitória",
+          observacoes: "Vacinas em dia. Alérgico a frango."
+        },
+
+        baituxe: {
+          nome: "Baituxe",
+          especie: "Gato",
+          raca: "SRD",
+          idade: "2",
+          sexo: "Macho",
+          tutor: "Selena",
+          observacoes: "Muito brincalhão e carinhoso."
+        },
+
+        pipoca: {
+          nome: "Pipoca",
+          especie: "Pássaro",
+          raca: "Calopsita",
+          idade: "1",
+          sexo: "Fêmea",
+          tutor: "Carlos Souza",
+          observacoes: "Gosta de cantar e ficar próxima à janela."
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const petId = params.get("pet");
+      const pet = pets[petId];
+
+      if (!pet) {
+        alert("Pet não encontrado.");
+        window.location.href = "./index.html";
+        return;
+      }
+
+      document.getElementById("subtitulo").innerText =
+        "Atualize os dados de " + pet.nome;
+
+      document.getElementById("nomePet").value = pet.nome;
+      document.getElementById("especiePet").value = pet.especie;
+      document.getElementById("racaPet").value = pet.raca;
+      document.getElementById("idadePet").value = pet.idade;
+      document.getElementById("sexoPet").value = pet.sexo;
+      document.getElementById("observacoesPet").value = pet.observacoes;
+
+      document.getElementById("selecionarTutor").value = pet.tutor;
+      document.getElementById("tutorSelecionado").innerText =
+        "👤 " + pet.tutor;
+
+      document.getElementById("selecionarTutor").addEventListener("change", function(){
+        const tutor = document.getElementById("selecionarTutor").value;
+
+        if(tutor){
+          document.getElementById("tutorSelecionado").innerText =
+            "👤 " + tutor;
+        }else{
+          document.getElementById("tutorSelecionado").innerText =
+            "👤 Nenhum tutor selecionado";
+        }
+      });
+
+      document.getElementById("formEditarPet").addEventListener("submit", function(event){
+        event.preventDefault();
+
+        alert("Alterações salvas com sucesso!");
+
+        window.location.href = "./index.html";
+      });
+    });
+  </script>
+
+</body>
+</html>

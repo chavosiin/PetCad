@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetCad - Tutores</title>
+
+  <link rel="stylesheet" href="./tutores.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">
+      🐾 <span>PetCad</span>
+    </div>
+
+    <nav class="top-menu">
+  <a href="./dashboard.html">Dashboard</a>
+  <a href="./tutores.html" class="active">Tutores</a>
+  <a href="./index.html">Pets</a>
+  <a href="#">Configurações</a>
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+<nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html" class="active">👤 Tutores</a>
+  <a href="./index.html">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+</aside>
+
+    <main class="main-content">
+      <section class="content">
+
+        <div class="title-area">
+          <div>
+            <h1>Tutores cadastrados</h1>
+            <p id="contadorTutores">3 tutores encontrados</p>
+          </div>
+
+          <a href="./novo-tutor.html" class="new-tutor-btn">
+            + Novo tutor
+          </a>
+        </div>
+
+        <div class="search-area">
+          <div class="search-box">
+            <span>🔎</span>
+
+            <input
+              type="text"
+              id="campoPesquisaTutor"
+              placeholder="Buscar tutor por nome..."
+            >
+          </div>
+
+          <button type="button" class="filter-btn" id="btnLimparTutor">
+            ✕ Limpar
+          </button>
+        </div>
+
+        <div class="table-container">
+
+          <table id="tabelaTutores">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Endereço</th>
+                <th>Telefone</th>
+                <th>Pets</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="tbodyTutores">
+
+              <tr>
+                <td>May Vitória</td>
+                <td>000.000.000-01</td>
+                <td>Rua SBL, 123 — Olinda/PE</td>
+                <td>(81) 99999-0001</td>
+
+                <td>
+                  <span class="badge-pet">1 pet</span>
+                </td>
+
+                <td class="actions">
+                  <a href="./detalhes-tutor.html?tutor=may" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-tutor.html?tutor=may" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="May Vitória"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Selena</td>
+                <td>000.000.000-02</td>
+                <td>Av. Boa Viagem, 456 — Recife/PE</td>
+                <td>(81) 99999-0002</td>
+
+                <td>
+                  <span class="badge-pet">2 pets</span>
+                </td>
+
+                <td class="actions">
+                  <a href="./detalhes-tutor.html?tutor=selena" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-tutor.html?tutor=selena" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="Selena"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Carlos Souza</td>
+                <td>000.000.000-03</td>
+                <td>Rua do Sol, 789 — Olinda/PE</td>
+                <td>(81) 99999-0003</td>
+
+                <td>
+                  <span class="badge-pet">1 pet</span>
+                </td>
+
+                <td class="actions">
+                  <a href="./detalhes-tutor.html?tutor=carlos" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-tutor.html?tutor=carlos" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="Carlos Souza"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <div class="modal-overlay" id="modalExclusao">
+    <div class="modal-card">
+
+      <div class="modal-icon">
+        🗑
+      </div>
+
+      <h2>Excluir tutor?</h2>
+
+      <p>
+        Tem certeza que deseja excluir
+        <strong id="nomeTutorExcluir"></strong>?
+      </p>
+
+      <p class="modal-warning">
+        Esta ação é <strong>irreversível</strong> e não poderá ser desfeita.
+      </p>
+
+      <div class="modal-buttons">
+        <button type="button" class="modal-cancel" id="cancelarExclusao">
+          Cancelar
+        </button>
+
+        <button type="button" class="modal-confirm" id="confirmarExclusao">
+          🗑 Confirmar exclusão
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const campoPesquisa = document.getElementById("campoPesquisaTutor");
+      const btnLimpar = document.getElementById("btnLimparTutor");
+      const linhas = document.querySelectorAll("#tbodyTutores tr");
+      const contador = document.getElementById("contadorTutores");
+
+      function pesquisarTutor() {
+        const texto = campoPesquisa.value.toLowerCase().trim();
+        let quantidade = 0;
+
+        linhas.forEach(function (linha) {
+          const conteudo = linha.innerText.toLowerCase();
+
+          if (conteudo.includes(texto)) {
+            linha.style.display = "";
+            quantidade++;
+          } else {
+            linha.style.display = "none";
+          }
+        });
+
+        contador.innerText = quantidade + " tutores encontrados";
+      }
+
+      campoPesquisa.addEventListener("input", pesquisarTutor);
+
+      btnLimpar.addEventListener("click", function () {
+        campoPesquisa.value = "";
+        pesquisarTutor();
+        campoPesquisa.focus();
+      });
+
+      const botoesExcluir = document.querySelectorAll(".delete");
+      const modalExclusao = document.getElementById("modalExclusao");
+      const nomeTutorExcluir = document.getElementById("nomeTutorExcluir");
+      const cancelarExclusao = document.getElementById("cancelarExclusao");
+      const confirmarExclusao = document.getElementById("confirmarExclusao");
+
+      let linhaSelecionada = null;
+
+      botoesExcluir.forEach(function (botao) {
+        botao.addEventListener("click", function () {
+          linhaSelecionada = botao.closest("tr");
+
+          nomeTutorExcluir.innerText = botao.getAttribute("data-nome");
+
+          modalExclusao.classList.add("active");
+        });
+      });
+
+      cancelarExclusao.addEventListener("click", function () {
+        modalExclusao.classList.remove("active");
+      });
+
+      confirmarExclusao.addEventListener("click", function () {
+        if (linhaSelecionada) {
+          linhaSelecionada.remove();
+        }
+
+        modalExclusao.classList.remove("active");
+        pesquisarTutor();
+      });
+
+      modalExclusao.addEventListener("click", function (event) {
+        if (event.target === modalExclusao) {
+          modalExclusao.classList.remove("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

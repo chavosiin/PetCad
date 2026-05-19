@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>PetCad - Detalhes do Pet</title>
+
+  <link rel="stylesheet" href="./detalhes.css">
+
+</head>
+
+<body>
+
+  <!-- TOPO -->
+
+  <header class="topbar">
+
+    <div class="logo">
+      🐾 <span>PetCad</span>
+    </div>
+
+    <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+<nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html" class="active">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+
+    <main class="main-content">
+
+      <section class="content">
+
+        <div class="title-area">
+
+          <h1>
+            ← Detalhes do pet
+          </h1>
+
+          <p>
+            Informações completas do animal
+          </p>
+
+        </div>
+
+        <div class="details-area">
+
+          <!-- CARD PET -->
+
+          <div class="profile-card">
+
+            <div class="avatar" id="petIcone">
+              🐾
+            </div>
+
+            <h2 id="petNome"></h2>
+
+            <p id="petDescricao"></p>
+
+            <span
+              class="badge"
+              id="petSexo"
+            ></span>
+
+            <a
+              href="#"
+              id="btnEditar"
+              class="edit-btn"
+            >
+              ✏ Editar
+            </a>
+
+            <button
+              type="button"
+              id="btnExcluir"
+              class="delete-btn"
+            >
+              🗑 Excluir
+            </button>
+
+          </div>
+
+          <!-- INFO -->
+
+          <div class="info-card">
+
+            <h3>
+              INFORMAÇÕES DO PET
+            </h3>
+
+            <div class="info-grid">
+
+              <div>
+                <span>NOME</span>
+                <strong id="infoNome"></strong>
+              </div>
+
+              <div>
+                <span>ESPÉCIE</span>
+                <strong id="infoEspecie"></strong>
+              </div>
+
+              <div>
+                <span>RAÇA</span>
+                <strong id="infoRaca"></strong>
+              </div>
+
+              <div>
+                <span>IDADE</span>
+                <strong id="infoIdade"></strong>
+              </div>
+
+              <div>
+                <span>SEXO</span>
+                <strong id="infoSexo"></strong>
+              </div>
+
+              <div>
+                <span>TUTOR</span>
+                <strong id="infoTutor"></strong>
+              </div>
+
+            </div>
+
+            <div class="observacoes">
+
+              <span>
+                OBSERVAÇÕES
+              </span>
+
+              <strong id="infoObs"></strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL -->
+
+  <div
+    class="modal-overlay"
+    id="modalExclusao"
+  >
+
+    <div class="modal-card">
+
+      <div class="modal-icon">
+        🗑
+      </div>
+
+      <h2>
+        Excluir pet?
+      </h2>
+
+      <p>
+
+        Tem certeza que deseja excluir
+
+        <strong id="nomePetExcluir"></strong>
+
+        da tutora
+
+        <strong id="tutorPetExcluir"></strong>?
+
+      </p>
+
+      <p class="modal-warning">
+
+        Esta ação é
+
+        <strong>irreversível</strong>
+
+        e não poderá ser desfeita.
+
+      </p>
+
+      <div class="modal-buttons">
+
+        <button
+          type="button"
+          class="modal-cancel"
+          id="cancelarExclusao"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="modal-confirm"
+          id="confirmarExclusao"
+        >
+          🗑 Confirmar exclusão
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="./pets.js"></script>
+  <script src="./detalhes.js"></script>
+
+</body>
+</html>

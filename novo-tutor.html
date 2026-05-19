@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>PetCad - Novo Tutor</title>
+
+  <link rel="stylesheet" href="./tutor.css">
+
+</head>
+
+<body>
+
+  <header class="topbar">
+
+    <div class="logo">
+      🐾 <span>PetCad</span>
+    </div>
+
+  <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html" class="active">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="content">
+
+        <div class="title-area">
+
+          <h1>
+            ← Novo tutor
+          </h1>
+
+          <p>
+            Preencha os dados do responsável
+          </p>
+
+        </div>
+
+        <div class="form-container">
+
+          <form id="formTutor">
+
+            <h3>
+              DADOS PESSOAIS
+            </h3>
+
+            <div class="form-row">
+
+              <div class="form-group large">
+
+                <label>
+                  Nome completo
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="nomeTutor"
+                  placeholder="Ex: May Vitória"
+                  required
+                >
+
+              </div>
+
+              <div class="form-group small">
+
+                <label>
+                  CPF
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="cpfTutor"
+                  placeholder="000.000.000-00"
+                  required
+                >
+
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+
+                <label>
+                  Telefone
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="telefoneTutor"
+                  placeholder="(00) 00000-0000"
+                  required
+                >
+
+              </div>
+
+              <div class="form-group">
+
+                <label>
+                  E-mail
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="email"
+                  id="emailTutor"
+                  placeholder="exemplo@email.com"
+                >
+
+              </div>
+
+            </div>
+
+            <hr>
+
+            <h3>
+              ENDEREÇO
+            </h3>
+
+            <div class="form-row">
+
+              <div class="form-group large">
+
+                <label>
+                  Logradouro
+                  <span>* obrigatório</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="logradouroTutor"
+                  placeholder="Rua, Avenida, Travessa..."
+                  required
+                >
+
+              </div>
+
+              <div class="form-group small">
+
+                <label>
+                  Número
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="numeroTutor"
+                  placeholder="Ex: 123"
+                  required
+                >
+
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+
+                <label>
+                  Complemento
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="text"
+                  id="complementoTutor"
+                  placeholder="Apto, Bloco..."
+                >
+
+              </div>
+
+              <div class="form-group">
+
+                <label>
+                  Bairro
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="bairroTutor"
+                  placeholder="Ex: Boa Viagem"
+                  required
+                >
+
+              </div>
+
+              <div class="form-group">
+
+                <label>
+                  Cidade
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="cidadeTutor"
+                  placeholder="Ex: Recife"
+                  required
+                >
+
+              </div>
+
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+
+                <label>
+                  Estado
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="estadoTutor"
+                  placeholder="Ex: PE"
+                  required
+                >
+
+              </div>
+
+              <div class="form-group">
+
+                <label>
+                  CEP
+                  <small>(opcional)</small>
+                </label>
+
+                <input
+                  type="text"
+                  id="cepTutor"
+                  placeholder="00000-000"
+                >
+
+              </div>
+
+            </div>
+
+            <div class="buttons">
+
+              <a href="./index.html" class="cancel">
+                Cancelar
+              </a>
+
+              <button type="submit" class="save">
+                Salvar tutor
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+
+    document
+      .getElementById("formTutor")
+      .addEventListener(
+        "submit",
+        function(event){
+
+          event.preventDefault();
+
+          const nomeTutor =
+          document.getElementById("nomeTutor").value;
+
+          alert(
+            "Tutor " +
+            nomeTutor +
+            " cadastrado com sucesso!"
+          );
+
+          window.location.href =
+          "./index.html";
+
+        }
+      );
+
+  </script>
+
+</body>
+</html>

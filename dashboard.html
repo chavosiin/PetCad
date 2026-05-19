@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetCad - Dashboard</title>
+
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">
+      🐾 <span>PetCad</span>
+    </div>
+
+    <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <nav class="menu">
+  <a href="./dashboard.html" class="active">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="content">
+
+        <div class="header-area">
+          <div>
+            <h1>Bem-vinda, May Vitória 👋</h1>
+            <p>Aqui está um resumo do sistema hoje</p>
+          </div>
+
+          <div class="header-buttons">
+            <a href="./novo-tutor.html" class="btn-light">+ Novo tutor</a>
+            <a href="./novo-pet.html" class="btn-primary">+ Novo pet</a>
+          </div>
+        </div>
+
+        <div class="cards">
+
+          <div class="card">
+            <h3>TOTAL DE TUTORES</h3>
+            <strong>3</strong>
+            <p>👤 tutores cadastrados</p>
+          </div>
+
+          <div class="card">
+            <h3>TOTAL DE PETS</h3>
+            <strong>3</strong>
+            <p>🐾 pets cadastrados</p>
+          </div>
+
+          <div class="card">
+            <h3>CÃES</h3>
+            <strong>1</strong>
+            <p>🐶 33% dos pets</p>
+          </div>
+
+          <div class="card">
+            <h3>GATOS</h3>
+            <strong>1</strong>
+            <p>🐱 33% dos pets</p>
+          </div>
+
+        </div>
+
+        <div class="tables-area">
+
+          <div class="panel">
+
+            <div class="panel-header">
+              <h2>Tutores recentes</h2>
+              <a href="./tutores.html">Ver todos →</a>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>Pets</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>May Vitória</td>
+                  <td>(81) 99999-0001</td>
+                  <td><span class="badge">1 pet</span></td>
+                  <td><a href="./detalhes-tutor.html?tutor=may" class="btn-view">Ver</a></td>
+                </tr>
+
+                <tr>
+                  <td>Selena</td>
+                  <td>(81) 99999-0002</td>
+                  <td><span class="badge">2 pets</span></td>
+                  <td><a href="./detalhes-tutor.html?tutor=selena" class="btn-view">Ver</a></td>
+                </tr>
+
+                <tr>
+                  <td>Carlos Souza</td>
+                  <td>(81) 99999-0003</td>
+                  <td><span class="badge">1 pet</span></td>
+                  <td><a href="./detalhes-tutor.html?tutor=carlos" class="btn-view">Ver</a></td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+          <div class="panel">
+
+            <div class="panel-header">
+              <h2>Pets recentes</h2>
+              <a href="./index.html">Ver todos →</a>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Pet</th>
+                  <th>Espécie</th>
+                  <th>Tutor</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td class="pet-cell"><span class="avatar dog">🐶</span> Theo</td>
+                  <td>Cão</td>
+                  <td>May Vitória</td>
+                  <td><a href="./detalhes-pet.html?pet=theo" class="btn-view">Ver</a></td>
+                </tr>
+
+                <tr>
+                  <td class="pet-cell"><span class="avatar cat">🐱</span> Baituxe</td>
+                  <td>Gato</td>
+                  <td>Selena</td>
+                  <td><a href="./detalhes-pet.html?pet=baituxe" class="btn-view">Ver</a></td>
+                </tr>
+
+                <tr>
+                  <td class="pet-cell"><span class="avatar bird">🐤</span> Pipoca</td>
+                  <td>Pássaro</td>
+                  <td>Carlos Souza</td>
+                  <td><a href="./detalhes-pet.html?pet=pipoca" class="btn-view">Ver</a></td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

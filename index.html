@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PetCad</title>
+
+  <link rel="stylesheet" href="./listagem.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">
+      🐾 <span>PetCad</span>
+    </div>
+
+    <nav class="top-menu">
+
+      <a href="./dashboard.html">
+        Dashboard
+      </a>
+
+      <a
+        href="./tutores.html"
+        class="active"
+      >
+        Tutores
+      </a>
+
+      <a href="./index.html">
+        Pets
+      </a>
+
+      <a href="#">
+        Configurações
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+     <nav class="menu">
+  <a href="./dashboard.html">🏠 Dashboard</a>
+  <a href="./tutores.html">👤 Tutores</a>
+  <a href="./index.html" class="active">🐾 Pets</a>
+  <a href="#">⚙️ Configurações</a>
+</nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="content">
+
+        <div class="title-area">
+          <div>
+            <h1>Pets cadastrados</h1>
+            <p id="contadorPets">3 pets encontrados</p>
+          </div>
+
+          <a href="./novo-pet.html" class="new-pet-btn">
+            + Novo pet
+          </a>
+        </div>
+
+        <div class="search-area">
+          <div class="search-box">
+            <span>🔎</span>
+
+            <input
+              type="text"
+              id="campoPesquisa"
+              placeholder="Faça uma pesquisa"
+            >
+          </div>
+
+          <button type="button" class="filter-btn" id="btnLimpar">
+            ✕ Limpar
+          </button>
+        </div>
+
+        <div class="table-container">
+
+          <table id="tabelaPrincipal">
+            <thead>
+              <tr>
+                <th>Pet</th>
+                <th>Espécie</th>
+                <th>Raça</th>
+                <th>Idade</th>
+                <th>Sexo</th>
+                <th>Tutor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabelaPets">
+
+              <tr>
+                <td class="pet-name">
+                  <div class="pet-avatar dog">🐶</div>
+                  Theo
+                </td>
+
+                <td>Cão</td>
+                <td>SRD</td>
+                <td>3 anos</td>
+
+                <td>
+                  <span class="badge male">Macho</span>
+                </td>
+
+                <td>May Vitória</td>
+
+                <td class="actions">
+                  <a href="./detalhes-pet.html?pet=theo" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-pet.html?pet=theo" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="Theo"
+                    data-tutor="May Vitória"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pet-name">
+                  <div class="pet-avatar cat">🐱</div>
+                  Baituxe
+                </td>
+
+                <td>Gato</td>
+                <td>SRD</td>
+                <td>2 anos</td>
+
+                <td>
+                  <span class="badge male">Macho</span>
+                </td>
+
+                <td>Selena</td>
+
+                <td class="actions">
+                  <a href="./detalhes-pet.html?pet=baituxe" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-pet.html?pet=baituxe" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="Baituxe"
+                    data-tutor="Selena"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pet-name">
+                  <div class="pet-avatar bird">🐤</div>
+                  Pipoca
+                </td>
+
+                <td>Pássaro</td>
+                <td>Calopsita</td>
+                <td>1 ano</td>
+
+                <td>
+                  <span class="badge female">Fêmea</span>
+                </td>
+
+                <td>Carlos Souza</td>
+
+                <td class="actions">
+                  <a href="./detalhes-pet.html?pet=pipoca" class="btn-action view">
+                    👁 Ver
+                  </a>
+
+                  <a href="./editar-pet.html?pet=pipoca" class="btn-action edit">
+                    ✏ Editar
+                  </a>
+
+                  <button
+                    type="button"
+                    class="btn-action delete"
+                    data-nome="Pipoca"
+                    data-tutor="Carlos Souza"
+                  >
+                    🗑 Excluir
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <div class="sem-resultado" id="semResultado">
+            <div class="sem-resultado-box">
+              <div class="emoji-triste">😔</div>
+
+              <h2>Nenhum pet encontrado</h2>
+
+              <p id="textoSemResultado">
+                Não encontramos nenhum pet.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <div class="modal-overlay" id="modalExclusao">
+    <div class="modal-card">
+
+      <div class="modal-icon">
+        🗑
+      </div>
+
+      <h2>Excluir pet?</h2>
+
+      <p>
+        Tem certeza que deseja excluir
+        <strong id="nomePetExcluir"></strong>
+        da tutora
+        <strong id="tutorPetExcluir"></strong>?
+      </p>
+
+      <p class="modal-warning">
+        Esta ação é <strong>irreversível</strong> e não poderá ser desfeita.
+      </p>
+
+      <div class="modal-buttons">
+        <button type="button" class="modal-cancel" id="cancelarExclusao">
+          Cancelar
+        </button>
+
+        <button type="button" class="modal-confirm" id="confirmarExclusao">
+          🗑 Confirmar exclusão
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const campoPesquisa = document.getElementById("campoPesquisa");
+      const btnLimpar = document.getElementById("btnLimpar");
+      const tabelaPrincipal = document.getElementById("tabelaPrincipal");
+      const tabelaPets = document.getElementById("tabelaPets");
+      const linhasTabela = tabelaPets.querySelectorAll("tr");
+      const contadorPets = document.getElementById("contadorPets");
+      const semResultado = document.getElementById("semResultado");
+      const textoSemResultado = document.getElementById("textoSemResultado");
+
+      semResultado.style.display = "none";
+
+      function pesquisarPets() {
+        const texto = campoPesquisa.value.toLowerCase().trim();
+        let quantidadeVisivel = 0;
+
+        linhasTabela.forEach(function (linha) {
+          const conteudo = linha.innerText.toLowerCase();
+
+          if (conteudo.includes(texto)) {
+            linha.style.display = "";
+            quantidadeVisivel++;
+          } else {
+            linha.style.display = "none";
+          }
+        });
+
+        contadorPets.innerText = quantidadeVisivel + " pets encontrados";
+
+        if (quantidadeVisivel === 0) {
+          tabelaPrincipal.style.display = "none";
+          semResultado.style.display = "flex";
+
+          textoSemResultado.innerText =
+            `Não encontramos nenhum pet com o nome "${campoPesquisa.value}".`;
+        } else {
+          tabelaPrincipal.style.display = "table";
+          semResultado.style.display = "none";
+        }
+      }
+
+      campoPesquisa.addEventListener("input", pesquisarPets);
+
+      btnLimpar.addEventListener("click", function () {
+        campoPesquisa.value = "";
+        pesquisarPets();
+        campoPesquisa.focus();
+      });
+
+      const botoesExcluir = document.querySelectorAll(".delete");
+      const modalExclusao = document.getElementById("modalExclusao");
+      const nomePetExcluir = document.getElementById("nomePetExcluir");
+      const tutorPetExcluir = document.getElementById("tutorPetExcluir");
+      const cancelarExclusao = document.getElementById("cancelarExclusao");
+      const confirmarExclusao = document.getElementById("confirmarExclusao");
+
+      let linhaSelecionada = null;
+
+      botoesExcluir.forEach(function (botao) {
+        botao.addEventListener("click", function () {
+          linhaSelecionada = botao.closest("tr");
+
+          nomePetExcluir.innerText = botao.getAttribute("data-nome");
+          tutorPetExcluir.innerText = botao.getAttribute("data-tutor");
+
+          modalExclusao.classList.add("active");
+        });
+      });
+
+      cancelarExclusao.addEventListener("click", function () {
+        modalExclusao.classList.remove("active");
+      });
+
+      confirmarExclusao.addEventListener("click", function () {
+        if (linhaSelecionada) {
+          linhaSelecionada.remove();
+        }
+
+        modalExclusao.classList.remove("active");
+        pesquisarPets();
+      });
+
+      modalExclusao.addEventListener("click", function (event) {
+        if (event.target === modalExclusao) {
+          modalExclusao.classList.remove("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
